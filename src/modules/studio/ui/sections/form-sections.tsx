@@ -52,6 +52,7 @@ import Image from "next/image";
 import { THUMBNAIL_FALLBACK } from "@/modules/video/constants";
 import { ThumbnailUploadModal } from "../components/thumbnail-upload-modal";
 import { ThumbnailGenerateModal } from "../components/thumbnail-generate-modal";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface FormSectionProps {
   videoId: string;
@@ -68,7 +69,69 @@ export const FormSections = ({ videoId }: FormSectionProps) => {
 };
 
 const FormSectionsSkeleton = () => {
-  return <div>loading...</div>;
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-6">
+        <div className="space-y-2">
+          <Skeleton className="h-7 w-32" />
+          <Skeleton className="h-4 w-40" />
+        </div>
+        <Skeleton className="h-9 w-24" />
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div className="space-y-8 lg:col-span-3">
+          <div className="space-y-2">
+            <Skeleton className="h-5 w-16" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+          <div className="space-y-2">
+            <Skeleton className="h-5 w-24" />
+            <Skeleton className="h-[220px] w-full" />
+          </div>
+          <div className="space-y-2">
+            <Skeleton className="h-5 w-20" />
+            <Skeleton className="h-[84px] w-[153px]" />
+          </div>
+          <div className="space-y-2">
+            <Skeleton className="h-5 w-20" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+        </div>
+        {/* 오른쪽 (video preview + extra fields) */}
+        <div className="flex flex-col gap-y-8 lg:col-span-2">
+          {/* Video preview card */}
+          <div className="flex flex-col gap-4 bg-[#f9f9f9] rounded-xl overflow-hidden h-fit">
+            <div className="aspect-video relative">
+              <Skeleton className="h-full w-full" />
+            </div>
+            <div className="p-4 space-y-6">
+              {/* Video link */}
+              <div className="space-y-2">
+                <Skeleton className="h-3 w-16" />
+                <Skeleton className="h-4 w-48" />
+              </div>
+              {/* Video status */}
+              <div className="space-y-2">
+                <Skeleton className="h-3 w-20" />
+                <Skeleton className="h-4 w-24" />
+              </div>
+              {/* Subtitles status */}
+              <div className="space-y-2">
+                <Skeleton className="h-3 w-28" />
+                <Skeleton className="h-4 w-24" />
+              </div>
+            </div>
+          </div>
+
+          {/* Visibility */}
+          <div className="space-y-2">
+            <Skeleton className="h-5 w-20" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 const FormSectionsSuspense = ({ videoId }: FormSectionProps) => {
@@ -273,7 +336,7 @@ const FormSectionsSuspense = ({ videoId }: FormSectionProps) => {
                         {...field}
                         value={field.value ?? ""}
                         rows={10}
-                        className="resize-none pr-10"
+                        className="resize-none pr-10 min-h-[220px]"
                         placeholder="Add a description to your video"
                       />
                     </FormControl>
