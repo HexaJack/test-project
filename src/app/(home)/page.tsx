@@ -4,15 +4,15 @@ import { HydrateClient, trpc } from "@/trpc/server";
 export const dynamic = "force-dynamic";
 
 interface PageProps {
-  searchParams: Promise<{ categoryID?: string }>;
+  searchParams: Promise<{ categoryId?: string }>;
 }
 
 const Page = async ({ searchParams }: PageProps) => {
-  const { categoryID } = await searchParams;
+  const { categoryId } = await searchParams;
   void trpc.categories.getMany.prefetch();
   return (
     <HydrateClient>
-      <HomeView categoryID={categoryID} />
+      <HomeView categoryId={categoryId} />
     </HydrateClient>
   );
 };

@@ -7,14 +7,14 @@ import { FilterCarousel } from "@/components/filter-carousel";
 import { useRouter } from "next/navigation";
 
 interface CategoriesSectionProps {
-  categoryID?: string;
+  categoryId?: string;
 }
 
-export const CategoriesSection = ({ categoryID }: CategoriesSectionProps) => {
+export const CategoriesSection = ({ categoryId }: CategoriesSectionProps) => {
   return (
     <Suspense fallback={<CategoriesSkeleton />}>
       <ErrorBoundary fallback={<div>error</div>}>
-        <CategoriesSectionSuspense categoryID={categoryID} />
+        <CategoriesSectionSuspense categoryId={categoryId} />
       </ErrorBoundary>
     </Suspense>
   );
@@ -24,7 +24,7 @@ const CategoriesSkeleton = () => {
   return <FilterCarousel isLoading data={[]} onSelect={() => {}} />;
 };
 
-const CategoriesSectionSuspense = ({ categoryID }: CategoriesSectionProps) => {
+const CategoriesSectionSuspense = ({ categoryId }: CategoriesSectionProps) => {
   const router = useRouter();
   const [categories] = trpc.categories.getMany.useSuspenseQuery();
 
@@ -34,9 +34,9 @@ const CategoriesSectionSuspense = ({ categoryID }: CategoriesSectionProps) => {
     const url = new URL(window.location.href);
 
     if (value) {
-      url.searchParams.set("categoryID", value);
-    } else url.searchParams.delete("categoryID");
+      url.searchParams.set("categoryId", value);
+    } else url.searchParams.delete("categoryId");
     router.push(url.toString());
   };
-  return <FilterCarousel value={categoryID} data={data} onSelect={onSelect} />;
+  return <FilterCarousel value={categoryId} data={data} onSelect={onSelect} />;
 };

@@ -4,7 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { eq, and } from "drizzle-orm";
 import { createUploadthing, type FileRouter } from "uploadthing/next";
 import { UploadThingError, UTApi } from "uploadthing/server";
-import z from "zod";
+import { z } from "zod";
 
 const f = createUploadthing();
 
@@ -49,7 +49,7 @@ export const ourFileRouter = {
     .onUploadComplete(async ({ metadata, file }) => {
       await db
         .update(videos)
-        .set({ thumbnailUrl: file.url, thumbnailKey: file.key })
+        .set({ thumbnailUrl: file.ufsUrl, thumbnailKey: file.key })
         .where(
           and(
             eq(videos.id, metadata.videoId),

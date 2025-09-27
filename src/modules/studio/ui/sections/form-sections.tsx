@@ -53,6 +53,7 @@ import { THUMBNAIL_FALLBACK } from "@/modules/video/constants";
 import { ThumbnailUploadModal } from "../components/thumbnail-upload-modal";
 import { ThumbnailGenerateModal } from "../components/thumbnail-generate-modal";
 import { Skeleton } from "@/components/ui/skeleton";
+import { APP_URL } from "@/constants";
 
 interface FormSectionProps {
   videoId: string;
@@ -158,8 +159,19 @@ const FormSectionsSuspense = ({ videoId }: FormSectionProps) => {
   const remove = trpc.videos.remove.useMutation({
     onSuccess: () => {
       utils.studio.getMany.invalidate();
-      toast.success("Video updated successfully");
+      toast.success("Video deleted successfully");
       router.push("/studio");
+    },
+    onError: () => {
+      toast.error("something went wrong");
+    },
+  });
+
+  const revalidate = trpc.videos.revalidate.useMutation({
+    onSuccess: () => {
+      utils.studio.getMany.invalidate();
+      utils.studio.getOne.invalidate({ id: videoId });
+      toast.success("Video revalidated successfully");
     },
     onError: () => {
       toast.error("something went wrong");
@@ -208,9 +220,7 @@ const FormSectionsSuspense = ({ videoId }: FormSectionProps) => {
   };
 
   //TODO : change if deploying outside of vercel
-  const fullUrl = `${
-    process.env.VERCEL_URL || "http://localhost:3000"
-  }/videos/${video.id}`;
+  const fullUrl = APP_URL + `/videos/${video.id}`;
   const [isCopied, setIsCopied] = useState(false);
 
   const onCopy = async () => {
@@ -253,6 +263,12 @@ const FormSectionsSuspense = ({ videoId }: FormSectionProps) => {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  <DropdownMenuItem
+                    onClick={() => revalidate.mutate({ id: videoId })}
+                  >
+                    <RotateCcwIcon className="size-4 mr-2" />
+                    Revalidate
+                  </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => remove.mutate({ id: videoId })}
                   >

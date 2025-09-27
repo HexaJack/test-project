@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^6.25.4",
-    "@hookform/resolvers": "^5.1.1",
+    "@hookform/resolvers": "^3",
     "@mux/mux-node": "^12.3.0",
     "@mux/mux-player-react": "^3.5.1",
     "@mux/mux-uploader-react": "^1.2.0",
@@ -66,6 +66,7 @@
     "lucide-react": "^0.525.0",
     "next": "15.4.1",
     "next-themes": "^0.4.6",
+    "punycode": "^2.3.1",
     "react": "19.1.0",
     "react-day-picker": "^9.8.0",
     "react-dom": "19.1.0",
@@ -79,8 +80,9 @@
     "svix": "^1.69.0",
     "tailwind-merge": "^3.3.1",
     "uploadthing": "^7.7.3",
+    "uri-js": "^4.4.1",
     "vaul": "^1.1.2",
-    "zod": "^4.0.5"
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

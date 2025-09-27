@@ -63,6 +63,7 @@ export const POST = async (request: Request) => {
     case "video.asset.ready": {
       const data = payload.data as VideoAssetReadyWebhookEvent["data"];
       const playbackId = data.playback_ids?.[0]?.id ?? null;
+      console.log("🚀 ~ POST ~ playbackId:", playbackId);
 
       if (!data.upload_id) {
         return new Response("Missing upload Id", {

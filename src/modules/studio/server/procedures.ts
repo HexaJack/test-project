@@ -7,7 +7,7 @@ import { z } from "zod";
 
 export const studioRouter = createTRPCRouter({
   getOne: protectedProcedure
-    .input(z.object({ id: z.uuid() }))
+    .input(z.object({ id: z.string().uuid() }))
     .query(async ({ ctx, input }) => {
       const { id: userId } = ctx.user;
       const { id } = input;
@@ -27,7 +27,7 @@ export const studioRouter = createTRPCRouter({
       z.object({
         cursor: z
           .object({
-            id: z.uuid(),
+            id: z.string().uuid(),
             updatedAt: z.date(),
           })
           .nullish(),
