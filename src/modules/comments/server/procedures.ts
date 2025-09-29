@@ -41,7 +41,7 @@ export const commentsRouter = createTRPCRouter({
       z.object({
         videoId: z.string(),
         value: z.string(),
-        parentId: z.string().optional(),
+        parentId: z.string().nullish(),
       })
     )
     .mutation(async ({ ctx, input }) => {

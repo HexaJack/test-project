@@ -22,7 +22,7 @@ type WebhookEvent =
   | VideoAssetDeletedWebhookEvent;
 export const POST = async (request: Request) => {
   if (!SIGNING_SECRET) {
-    return new Error("Signing secret is not set");
+    return new Response("Signing secret is not set", { status: 500 });
   }
   const headersPayload = await headers();
   const muxSignature = headersPayload.get("mux-signature");

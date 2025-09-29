@@ -11,6 +11,7 @@ import {
 import { HistoryIcon, ListVideoIcon, ThumbsUpIcon } from "lucide-react";
 import { useClerk, useAuth } from "@clerk/nextjs";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const items = [
   {
@@ -36,6 +37,7 @@ const items = [
 export const PersonalSection = () => {
   const clerk = useClerk();
   const { isSignedIn } = useAuth();
+  const pathname = usePathname();
   return (
     <SidebarGroup>
       <SidebarGroupLabel>You</SidebarGroupLabel>
@@ -46,7 +48,7 @@ export const PersonalSection = () => {
               <SidebarMenuButton
                 tooltip={items.title}
                 asChild
-                isActive={false} // TODO: chang to look at current pathname
+                isActive={pathname === items.url}
                 onClick={(e) => {
                   if (!isSignedIn && items.auth) {
                     e.preventDefault();
@@ -54,7 +56,11 @@ export const PersonalSection = () => {
                   }
                 }}
               >
-                <Link href={items.url} className="flex items-center gap-4">
+                <Link
+                  // prefetch={false}
+                  href={items.url}
+                  className="flex items-center gap-4"
+                >
                   <items.icon /> <span className="text-sm">{items.title}</span>
                 </Link>
               </SidebarMenuButton>

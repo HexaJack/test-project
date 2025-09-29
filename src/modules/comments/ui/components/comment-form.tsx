@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { trpc } from "@/trpc/client";
-import { commentsInsertSchema } from "@/db/schema";
 import {
   Form,
   FormControl,
@@ -52,8 +51,18 @@ export const CommentForm = ({
     },
   });
 
-  const form = useForm<z.infer<typeof commentsInsertSchema>>({
-    resolver: zodResolver(commentsInsertSchema.omit({ userId: true })),
+  // 클라이언트 폼에서 필요한 필드만: videoId, parentId, value
+  const formSchema = z.object({
+    videoId: z.string().uuid(),
+    // DB는 uuid | null, 폼에서는 undefined도 올 수 있으니 nullish로 허용
+    parentId: z.string().uuid().nullish(),
+    value: z.string().min(1, "Please enter a comment"),
+  });
+
+  type CommentFormInput = z.infer<typeof formSchema>;
+
+  const form = useForm<CommentFormInput>({
+    resolver: zodResolver(formSchema),
     defaultValues: {
       videoId,
       parentId,
@@ -61,7 +70,7 @@ export const CommentForm = ({
     },
   });
 
-  const handleSubmit = async (values: z.infer<typeof commentsInsertSchema>) => {
+  const handleSubmit = async (values: CommentFormInput) => {
     create.mutate(values);
   };
   const handleCancel = () => {

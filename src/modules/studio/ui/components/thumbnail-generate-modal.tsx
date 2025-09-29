@@ -86,7 +86,7 @@ export const ThumbnailGenerateModal = ({
             )}
           />
           <div className="flex justify-end">
-            <Button typeof="submit" disabled={generateThumbnail.isPending}>
+            <Button type="submit" disabled={generateThumbnail.isPending}>
               Generate
             </Button>
           </div>

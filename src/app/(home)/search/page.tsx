@@ -10,7 +10,6 @@ interface PageProps {
 
 const Page = async ({ searchParams }: PageProps) => {
   const { query, categoryId } = await searchParams;
-  console.log("🚀 ~ Page ~ categoryId:", categoryId);
   void trpc.categories.getMany.prefetch();
   void trpc.search.getMany.prefetchInfinite({
     query,

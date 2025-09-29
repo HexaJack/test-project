@@ -28,7 +28,7 @@ export const VideoGridCard = ({ data, onRemove }: VideoRowCardProps) => {
           duration={data.duration}
         />
       </Link>
-      <VideoInfo data={data} />
+      <VideoInfo data={data} onRemove={onRemove} />
     </div>
   );
 };

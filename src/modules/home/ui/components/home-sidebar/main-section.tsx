@@ -10,16 +10,17 @@ import {
 import { useClerk, useAuth } from "@clerk/nextjs";
 import { FlameIcon, HomeIcon, PlaySquareIcon } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const items = [
   {
-    title: "home",
+    title: "Home",
     url: "/",
     icon: HomeIcon,
   },
   {
-    title: "Subscriptions",
-    url: "/feed/subscriptions",
+    title: "Subscribed",
+    url: "/feed/subscribed",
     icon: PlaySquareIcon,
     auth: true,
   },
@@ -33,6 +34,7 @@ const items = [
 export const MainSection = () => {
   const clerk = useClerk();
   const { isSignedIn } = useAuth();
+  const pathname = usePathname();
   return (
     <SidebarGroup>
       <SidebarGroupContent>
@@ -42,7 +44,7 @@ export const MainSection = () => {
               <SidebarMenuButton
                 tooltip={items.title}
                 asChild
-                isActive={false} // TODO: chang to look at current pathname
+                isActive={pathname === items.url}
                 onClick={(e) => {
                   if (!isSignedIn && items.auth) {
                     e.preventDefault();

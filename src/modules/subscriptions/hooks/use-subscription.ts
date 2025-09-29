@@ -20,8 +20,10 @@ export const useSubscription = ({
     onSuccess: () => {
       toast.success("You are now subscribed");
 
-      //TODO: reinvalidate subscriptions.getMany, users.getOne
-      // utils.subscriptions.getMany.invalidate();
+      utils.videos.getManySubscribed.invalidate();
+      utils.subscriptions.getMany.invalidate();
+      utils.users.getOne.invalidate({ id: userId });
+
       if (fromVideoId) {
         utils.videos.getOne.invalidate({ id: fromVideoId });
       }
@@ -36,7 +38,11 @@ export const useSubscription = ({
   const unsubscribe = trpc.subscriptions.remove.useMutation({
     onSuccess: () => {
       toast.success("You are now unsubscribed");
-      //TODO: reinvalidate subscriptions.getMany, users.getOne
+
+      utils.subscriptions.getMany.invalidate();
+      utils.videos.getManySubscribed.invalidate();
+      utils.users.getOne.invalidate({ id: userId });
+
       if (fromVideoId) {
         utils.videos.getOne.invalidate({ id: fromVideoId });
       }

@@ -42,7 +42,6 @@ import {
   SparkleIcon,
   TrashIcon,
 } from "lucide-react";
-import { videoUpdateSchema } from "@/db/schema";
 import { toast } from "sonner";
 import { VideoPlayer } from "@/modules/video/ui/components/video-player";
 import Link from "next/link";
@@ -209,13 +208,23 @@ const FormSectionsSuspense = ({ videoId }: FormSectionProps) => {
       toast.error("something went wrong");
     },
   });
+  const formSchema = z.object({
+    id: z.string().uuid(),
+    title: z.string().min(1, "Title is required"),
+    description: z.string().max(5000).nullish(), // 필요에 맞게
+    categoryId: z.string().uuid().nullish(),
+    visibility: z.enum(["public", "private"]),
+    thumbnailUrl: z.string().url().nullish(),
+  });
 
-  const form = useForm<z.infer<typeof videoUpdateSchema>>({
-    resolver: zodResolver(videoUpdateSchema),
+  type StudioFormInput = z.infer<typeof formSchema>;
+
+  const form = useForm<StudioFormInput>({
+    resolver: zodResolver(formSchema),
     defaultValues: video,
   });
 
-  const onSubmit = async (data: z.infer<typeof videoUpdateSchema>) => {
+  const onSubmit = async (data: StudioFormInput) => {
     await update.mutateAsync(data);
   };
 
